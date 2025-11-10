@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMate – Notes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">📘 StudyMate</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="notes.html" class="active">Notes</a>
+      <a href="reminders.html">Reminders</a>
+      <a href="dashboard.html">Dashboard</a>
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">Smart Notes Summarizer</h1>
+    <p class="page-desc">Paste your notes or upload a file. Let StudyMate summarize, store, and even email them to you.</p>
+
+    <form id="noteForm" class="card form-card">
+      <textarea id="noteText" placeholder="Write or paste your notes here..."></textarea>
+      <div class="form-actions">
+        <button type="submit" class="btn primary">Summarize</button>
+        <label for="fileInput" class="file-btn">📂 Upload File</label>
+        <input id="fileInput" type="file" accept=".txt,.pdf" hidden>
+      </div>
+    </form>
+
+    <div class="card summary-card">
+      <h2>Summary Output</h2>
+      <p id="summaryOutput">Your summary will appear here.</p>
+      <button class="btn secondary" id="emailExport">📧 Email This Summary</button>
+    </div>
+  </main>
+
+  <footer>
+    <form class="feedback-form">
+      <h3>💭 Have Feedback?</h3>
+      <input type="text" placeholder="Your name (optional)">
+      <textarea placeholder="Write your message..."></textarea>
+      <button class="btn primary" type="submit">Send Feedback</button>
+    </form>
+    <p>© 2025 StudyMate | Lambda Summarization Demo</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

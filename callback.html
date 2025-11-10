@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Processing Login – StudyMate</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <main class="page">
+    <h2>Processing sign-in...</h2>
+  </main>
+
+  <script type="module">
+    import { handleSignInCallback } from "./js/auth.js";
+
+    handleSignInCallback()
+      .then((user) => {
+        localStorage.setItem("studymate_user", JSON.stringify(user));
+        window.location.href = "dashboard.html";
+      })
+      .catch((err) => {
+        console.error("Login callback error:", err);
+        alert("Sign-in failed. Please try again.");
+        window.location.href = "login.html";
+      });
+  </script>
+</body>
+</html>

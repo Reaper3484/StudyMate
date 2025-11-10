@@ -1,0 +1,436 @@
+/* ====================== GLOBAL ====================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f7f9fc;
+  color: #222;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  transition: background 0.3s, color 0.3s;
+}
+a, button { transition: 0.3s ease; }
+
+/* ====================== NAVBAR ====================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo {
+  font-weight: 600;
+  color: #004aad;
+  font-size: 1.3rem;
+}
+.navbar a {
+  text-decoration: none;
+  color: #333;
+  margin-left: 1.2rem;
+  font-weight: 500;
+}
+.navbar a:hover { color: #0078ff; }
+.navbar a.active { color: #004aad; font-weight: 600; }
+
+/* Theme toggle button */
+.theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.3em;
+  margin-left: 1rem;
+  cursor: pointer;
+  color: #004aad;
+  transition: transform 0.2s ease;
+}
+.theme-toggle:hover {
+  transform: scale(1.2);
+}
+
+/* ====================== HERO ====================== */
+.hero {
+  background: linear-gradient(135deg, #004aad, #1d7ff0);
+  color: white;
+  text-align: center;
+  padding: 5em 2em;
+  border-radius: 0 0 60px 60px;
+}
+.hero-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+.hero-content h1 { font-size: 2.6em; margin-bottom: 0.4em; }
+.hero-content p { opacity: 0.95; margin-bottom: 1.2em; font-size: 1.05em; }
+.hero-buttons { display: flex; justify-content: center; gap: 1em; flex-wrap: wrap; }
+
+/* ====================== BUTTONS ====================== */
+.btn {
+  display: inline-block;
+  padding: 0.8em 1.8em;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+  cursor: pointer;
+  border: none;
+}
+.btn.primary {
+  background: white;
+  color: #004aad;
+}
+.btn.primary:hover {
+  background: #e9f0ff;
+  transform: translateY(-2px);
+}
+.btn.secondary {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+}
+.btn.secondary:hover {
+  background: white;
+  color: #004aad;
+}
+.btn.full { width: 100%; }
+
+/* ====================== FEATURES ====================== */
+.features {
+  text-align: center;
+  padding: 4em 2em;
+}
+.section-title {
+  font-size: 1.8em;
+  color: #004aad;
+  margin-bottom: 0.6em;
+}
+.section-desc {
+  color: #555;
+  margin-bottom: 2em;
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5em;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 1.5em;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+.card:hover { transform: translateY(-4px); }
+
+/* ====================== CTA / LOGIN ====================== */
+.cta {
+  background: #f4f7fc;
+  text-align: center;
+  padding: 4em 2em;
+}
+.cta-box {
+  background: white;
+  padding: 2.5em;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+  display: inline-block;
+  max-width: 600px;
+}
+.cta-box h2 { color: #004aad; margin-bottom: 0.6em; }
+.login-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8em;
+  margin-top: 1em;
+}
+.login-form input {
+  width: 80%;
+  max-width: 350px;
+  padding: 0.7em;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95em;
+  transition: 0.2s;
+}
+.login-form input:focus {
+  outline: none;
+  border-color: #004aad;
+  box-shadow: 0 0 5px rgba(0,74,173,0.2);
+}
+
+/* ====================== PAGE CONTENT ====================== */
+.page {
+  max-width: 900px;
+  margin: 3em auto;
+  padding: 0 1.5em;
+}
+.page-title { color: #004aad; margin-bottom: 0.3em; font-size: 1.8em; }
+.page-desc { color: #555; margin-bottom: 1.8em; }
+
+/* ====================== FORMS ====================== */
+.form-card textarea,
+.form-card input {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1em;
+  font-size: 1em;
+  margin-bottom: 1em;
+  transition: border-color 0.2s;
+}
+.form-card textarea:focus,
+.form-card input:focus {
+  border-color: #004aad;
+  outline: none;
+}
+.form-actions { display: flex; align-items: center; gap: 1em; }
+.file-btn {
+  background: #eef4ff;
+  border: 1px solid #d8e6ff;
+  padding: 0.6em 1.2em;
+  border-radius: 6px;
+  color: #004aad;
+  cursor: pointer;
+  font-weight: 500;
+}
+.file-btn:hover { background: #e6f0ff; }
+
+/* ====================== SUMMARY ====================== */
+.summary-card { margin-top: 2em; }
+.summary-card h2 { color: #004aad; margin-bottom: 0.6em; }
+.summary-card p {
+  background: #f8faff;
+  padding: 1em;
+  border-radius: 8px;
+  box-shadow: inset 0 0 6px rgba(0,0,0,0.04);
+}
+
+/* Email export button */
+#emailExport {
+  margin-top: 1em;
+  background: linear-gradient(90deg, #004aad, #007eff);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8em 1.4em;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+#emailExport:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* ====================== DASHBOARD ====================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5em;
+}
+.stat-card.gradient {
+  background: linear-gradient(135deg, #e6f0ff, #f8fbff);
+}
+.stat-card h3 { color: #004aad; margin-bottom: 0.5em; }
+.stat-card p { font-size: 1.5em; font-weight: 600; }
+.chart-card canvas {
+  width: 100%;
+  height: 300px;
+}
+
+/* ====================== FEEDBACK FORM ====================== */
+.feedback-form {
+  margin-top: 3em;
+  padding-top: 1em;
+  border-top: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8em;
+}
+.feedback-form h3 {
+  color: #004aad;
+  font-size: 1.2em;
+}
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.8em;
+  font-size: 0.9em;
+  background: #fff;
+  transition: 0.2s;
+}
+.feedback-form textarea { height: 90px; resize: none; }
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+  outline: none;
+  border-color: #004aad;
+  box-shadow: 0 0 4px rgba(0,74,173,0.2);
+}
+
+/* ====================== FOOTER ====================== */
+footer {
+  text-align: center;
+  color: #666;
+  padding: 1.5em;
+  font-size: 0.9em;
+  background: white;
+  border-top: 1px solid #eee;
+  margin-top: 2em;
+}
+
+/* ====================== DARK MODE ====================== */
+:root {
+  --blue: #004aad;
+  --light-bg: #f7f9fc;
+  --dark-bg: #1e1e2f;
+  --card-bg-dark: #2c2c3e;
+  --text-light: #f5f5f5;
+  --text-dark: #222;
+}
+
+body.dark {
+  background: var(--dark-bg);
+  color: var(--text-light);
+}
+body.dark .navbar,
+body.dark footer,
+body.dark .card,
+body.dark .cta-box {
+  background: var(--card-bg-dark);
+  color: var(--text-light);
+  box-shadow: 0 2px 10px rgba(255,255,255,0.05);
+}
+body.dark .btn.primary {
+  background: var(--blue);
+  color: white;
+}
+body.dark .btn.secondary {
+  border-color: #ccc;
+  color: #ccc;
+}
+body.dark input,
+body.dark textarea {
+  background: #2f2f41;
+  color: #fff;
+  border-color: #555;
+}
+body.dark .theme-toggle {
+  color: #ffdc5c;
+}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width: 768px) {
+  .hero-content h1 { font-size: 2em; }
+  .page { margin: 2em 1em; }
+  .form-actions { flex-wrap: wrap; }
+  .feedback-form input,
+  .feedback-form textarea { max-width: 90%; }
+}
+
+/* ====================== LOGIN PAGE ====================== */
+.login-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #004aad, #1d7ff0);
+}
+
+.login-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2em;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 2.5em;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.login-box h1 {
+  color: #004aad;
+  font-size: 1.8em;
+  margin-bottom: 0.3em;
+}
+.login-box .subtitle {
+  color: #555;
+  font-size: 0.95em;
+  margin-bottom: 1.5em;
+}
+#loginForm input {
+  width: 100%;
+  padding: 0.8em;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 1em;
+  font-size: 1em;
+  transition: border-color 0.2s;
+}
+#loginForm input:focus {
+  outline: none;
+  border-color: #004aad;
+  box-shadow: 0 0 5px rgba(0,74,173,0.2);
+}
+.login-options {
+  margin-top: 1em;
+  color: #555;
+  font-size: 0.9em;
+}
+.login-options a {
+  color: #004aad;
+  text-decoration: none;
+  font-weight: 500;
+}
+.login-options a:hover {
+  text-decoration: underline;
+}
+
+/* Dark mode adjustments */
+body.dark.login-page {
+  background: linear-gradient(135deg, #1c1c2b, #2c3a5f);
+}
+body.dark .login-box {
+  background: #2c2c3e;
+  color: #f5f5f5;
+}
+body.dark #loginForm input {
+  background: #2f2f41;
+  color: #fff;
+  border: 1px solid #555;
+}
+body.dark .login-box h1 {
+  color: #7fa7ff;
+}
+body.dark .login-options a {
+  color: #9cbcff;
+}
+
+/* ====================== SIGNUP PAGE ====================== */
+#signupForm input {
+  width: 100%;
+  padding: 0.8em;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 1em;
+  font-size: 1em;
+  transition: border-color 0.2s;
+}
+#signupForm input:focus {
+  outline: none;
+  border-color: #004aad;
+  box-shadow: 0 0 5px rgba(0,74,173,0.2);
+}

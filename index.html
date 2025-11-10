@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMate – Smart Study Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.6/dist/amazon-cognito-identity.min.js"></script>
+
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">📘 StudyMate</div>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="notes.html">Notes</a>
+      <a href="reminders.html">Reminders</a>
+      <a href="dashboard.html">Dashboard</a>
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Study smarter, not harder.</h1>
+      <p>Organize notes, generate summaries, and stay consistent — powered by AWS serverless architecture.</p>
+      <div class="hero-buttons">
+        <a href="notes.html" class="btn primary">Start Summarizing</a>
+        <a href="dashboard.html" class="btn secondary">View Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2 class="section-title">Core Features</h2>
+    <div class="feature-grid">
+      <div class="card feature-card">
+        <h3>🧠 Smart Summaries</h3>
+        <p>Quickly summarize and export your notes effortlessly.</p>
+      </div>
+      <div class="card feature-card">
+        <h3>🔔 Study Reminders</h3>
+        <p>Stay organized with automated reminders via AWS SNS.</p>
+      </div>
+      <div class="card feature-card">
+        <h3>☁️ Cloud Storage</h3>
+        <p>Store your data securely with DynamoDB & S3 integration.</p>
+      </div>
+      <div class="card feature-card">
+        <h3>💬 Feedback System</h3>
+        <p>Send suggestions directly from the footer form below.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="cta-box">
+      <h2>Access Your StudyMate Account</h2>
+      <p>Log in or sign up to sync your notes, summaries, and reminders in the cloud.</p>
+      <div class="cta-buttons">
+        <a href="login.html" class="btn primary">Login</a>
+        <a href="signup.html" class="btn secondary" style="border:2px solid #004aad; color:#004aad;">Sign Up</a>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <form class="feedback-form">
+      <h3>💭 Have Feedback?</h3>
+      <input type="text" placeholder="Your name (optional)">
+      <textarea placeholder="Write your message..."></textarea>
+      <button class="btn primary" type="submit">Send Feedback</button>
+    </form>
+    <p>© 2025 StudyMate | AWS Serverless Demo by Kiyo</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMate – Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">📘 StudyMate</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="notes.html">Notes</a>
+      <a href="reminders.html">Reminders</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+      
+    </nav>
+  </header>
+  <button id="signOut" class="btn secondary">Log Out</button>
+
+<script type="module">
+  import { signOutRedirect } from "./js/auth.js";
+
+  document.getElementById("signOut").addEventListener("click", async () => {
+    await signOutRedirect();
+  });
+</script>
+
+
+  <main class="page">
+    <h1 class="page-title">Your Dashboard</h1>
+    <p class="page-desc">See how consistent you’ve been in your studies over time.</p>
+
+    <div class="stats-grid">
+      <div class="card stat-card gradient"><h3>🧠 Summaries</h3><p>15</p></div>
+      <div class="card stat-card gradient"><h3>🔔 Reminders</h3><p>5</p></div>
+      <div class="card stat-card gradient"><h3>💬 Motivations</h3><p>10</p></div>
+      <div class="card stat-card gradient"><h3>☁️ Storage</h3><p>23 KB</p></div>
+    </div>
+
+    <div class="card chart-card">
+      <h2>Weekly Study Activity</h2>
+      <canvas id="studyChart"></canvas>
+    </div>
+    <!-- inside dashboard.html -->
+<p id="userEmail"></p>
+
+<script type="module">
+  const user = JSON.parse(localStorage.getItem("studymate_user"));
+  if (user) {
+    document.getElementById("userEmail").innerText = `👋 Welcome, ${user.profile.email}`;
+  } else {
+    window.location.href = "login.html";
+  }
+</script>
+
+  </main>
+
+  <footer>
+    <form class="feedback-form">
+      <h3>💭 Have Feedback?</h3>
+      <textarea placeholder="Write your message..."></textarea>
+      <button class="btn primary" type="submit">Send Feedback</button>
+    </form>
+    <p>© 2025 StudyMate | CloudWatch Metrics Demo</p>
+  </footer>
+
+  <script>
+    const ctx = document.getElementById('studyChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [{
+          label: 'Summaries Created',
+          data: [3, 5, 2, 4, 6, 5, 3],
+          borderColor: '#004aad',
+          backgroundColor: 'rgba(0,74,173,0.1)',
+          tension: 0.3
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+</script>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

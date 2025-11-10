@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – StudyMate</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="login-page">
+  <main class="login-container">
+    <div class="login-box card">
+      <h1>Sign In with Cognito</h1>
+      <p class="subtitle">Secure login using AWS Cognito</p>
+      <button id="signIn" class="btn primary full">Sign In</button>
+    </div>
+  </main>
+
+  <script type="module">
+    import { signInRedirect } from "./js/auth.js";
+
+    document.getElementById("signIn").addEventListener("click", async () => {
+      await signInRedirect();
+    });
+  </script>
+</body>
+</html>

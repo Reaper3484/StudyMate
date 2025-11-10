@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up – StudyMate</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="login-page">
+  <main class="login-container">
+    <div class="login-box card">
+      <h1>Create Account ✨</h1>
+      <p class="subtitle">Join StudyMate to save your notes and reminders in the cloud.</p>
+
+      <form id="signupForm">
+        <input type="text" id="name" placeholder="Full Name" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+        <button type="submit" class="btn primary full">Sign Up</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Include the Cognito JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.6/dist/amazon-cognito-identity.min.js"></script>
+  
+  <!-- Your signup script -->
+  <script type="module">
+    import { signUpUser } from "./js/cognitoAuth.js";
+
+    document.querySelector("#signupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.querySelector("#name").value.trim();
+      const email = document.querySelector("#email").value.trim();
+      const password = document.querySelector("#password").value.trim();
+      const confirm = document.querySelector("#confirmPassword").value.trim();
+
+      if (password !== confirm) {
+        alert("Passwords do not match.");
+        return;
+      }
+
+      try {
+        const user = await signUpUser(name, email, password);
+        alert(`Account created for ${email}! Please verify your email.`);
+        // Redirect to confirmation page with email prefilled
+        window.location.href = `confirm.html?email=${encodeURIComponent(email)}`;
+      } catch (err) {
+        alert("Sign-up failed: " + err);
+      }
+    });
+  </script>
+</body>
+</html>

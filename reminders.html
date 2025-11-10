@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMate – Reminders</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">📘 StudyMate</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="notes.html">Notes</a>
+      <a href="reminders.html" class="active">Reminders</a>
+      <a href="dashboard.html">Dashboard</a>
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">Study Reminders</h1>
+    <p class="page-desc">Set reminders to revise your notes on schedule. AWS SNS handles the notifications.</p>
+
+    <form id="reminderForm" class="card form-card">
+      <input type="text" id="reminderTitle" placeholder="Reminder title" required>
+      <input type="datetime-local" id="reminderTime" required>
+      <button type="submit" class="btn primary full">Set Reminder</button>
+    </form>
+
+    <div class="card reminders-list">
+      <h2>Upcoming Reminders</h2>
+      <ul id="reminders">
+        <li>No reminders set yet.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <form class="feedback-form">
+      <h3>💭 Have Feedback?</h3>
+      <textarea placeholder="Write your message..."></textarea>
+      <button class="btn primary" type="submit">Send Feedback</button>
+    </form>
+    <p>© 2025 StudyMate | SNS + CloudWatch Demo</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

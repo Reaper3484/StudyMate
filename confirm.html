@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirm Account – StudyMate</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="login-page">
+  <main class="login-container">
+    <div class="login-box card">
+      <h1>Confirm Your Account ✉️</h1>
+      <p class="subtitle">We’ve sent a 6-digit code to your email.</p>
+
+      <form id="confirmForm">
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="text" id="code" placeholder="Verification Code" required />
+        <button type="submit" class="btn primary full">Verify</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.6/dist/amazon-cognito-identity.min.js"></script>
+
+  <script type="module">
+    const poolData = {
+      UserPoolId: "us-east-1_yJG3dlgPF",
+      ClientId: "79bdls84bv7k8g2ulqo6rao2ag"
+    };
+    const userPool = new AmazonCognitoIdentity.CognitoUserPool(poolData);
+
+    // Autofill email from URL if present
+    const params = new URLSearchParams(window.location.search);
+    const prefilledEmail = params.get("email");
+    if (prefilledEmail) {
+      document.getElementById("email").value = prefilledEmail;
+    }
+
+    document.getElementById("confirmForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const code = document.getElementById("code").value.trim();
+
+      const userData = { Username: email, Pool: userPool };
+      const cognitoUser = new AmazonCognitoIdentity.CognitoUser(userData);
+
+      cognitoUser.confirmRegistration(code, true, (err, result) => {
+        if (err) {
+          alert("Verification failed: " + err.message);
+        } else {
+          alert("✅ Account confirmed! You can now log in.");
+          window.location.href = "login.html";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
