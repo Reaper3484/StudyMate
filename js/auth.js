@@ -4,7 +4,7 @@ import { UserManager } from "https://cdn.jsdelivr.net/npm/oidc-client-ts@2.2.4/+
 const cognitoAuthConfig = {
   authority: "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_yJG3dlgPF",
   client_id: "79bdls84bv7k8g2ulqo6rao2ag",
-  redirect_uri: "https://staging.daibn1et3kwdk.amplifyapp.com/callback.html",
+  redirect_uri: "https://main.dkxnban98qljz.amplifyapp.com/callback.html",
   response_type: "code",
   scope: "openid email phone profile",
 };
@@ -24,7 +24,7 @@ export async function handleSignInCallback() {
 
 export async function signOutRedirect() {
   const clientId = "79bdls84bv7k8g2ulqo6rao2ag";
-const logoutUri = "https://staging.daibn1et3kwdk.amplifyapp.com/login.html";
+const logoutUri = "https://main.dkxnban98qljz.amplifyapp.com/login.html";
 const cognitoDomain = "https://us-east-1yjg3dlgpf.auth.us-east-1.amazoncognito.com";
 
   window.location.href = `${cognitoDomain}/logout?client_id=${clientId}&logout_uri=${encodeURIComponent(logoutUri)}`;
